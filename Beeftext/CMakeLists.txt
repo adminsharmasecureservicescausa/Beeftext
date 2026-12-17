@@ -2,14 +2,19 @@ cmake_minimum_required(VERSION 3.16)
 
 project(Beeftext VERSION 14.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-if (NOT DEFINED ENV{QTDIR})
-   message(FATAL_ERROR "QTDIR needs to be defined and point to the root of your Qt folder. (e.g. /Users/MyName/Qt/5.10.1/clang_64).")
+find_program(QMAKE_EXE "qmake")
+if (NOT QMAKE_EXE)
+    message(FATAL_ERROR "Could not locate qmake executable, make sur you have Qt 6 installed in that qmake is in your PATH environment variable.")
 endif()
+message(STATUS "Found qmake at ${QMAKE_EXE}")
+execute_process(COMMAND "${QMAKE_EXE}" -query QT_INSTALL_PREFIX OUTPUT_VARIABLE QT_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+message(STATUS "Qt dir is ${QT_DIR}")
 
-set(CMAKE_PREFIX_PATH  ${CMAKE_PREFIX_PATH} $ENV{QTDIR})
+
+set(CMAKE_PREFIX_PATH  ${QT_DIR} ${CMAKE_PREFIX_PATH})
 set(CMAKE_CXX_FLAGS_RELEASE  "${CMAKE_CXX_FLAGS_RELEASE} -DNDEBUG")
 
 find_package(Qt6Core)
@@ -17,8 +22,8 @@ find_package(Qt6Gui)
 find_package(Qt6Widgets)
 find_package(Qt6Network)
 
-include_directories("../..")
 include_directories("../Submodules/XMiLib")
+include_directories("${CMAKE_CURRENT_BINARY_DIR}") # This causes signals declaration not to be reported as unimplemented, because autogen files are in a subfolder of the build dir.
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC_MOC_OPTIONS "-bstdafx.h")
@@ -26,6 +31,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(POWERSHELL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../Scripts/Powershell)
 
+add_compile_options(/wd4068) # disable warning related to unknown #pragma directives. they are used to provide hint to CLion's clangd code analysis, but VS compiler does not know them.
 add_definitions(-DUNICODE -D_UNICODE)
 
 file(TO_NATIVE_PATH "${POWERSHELL_DIR}/CompileTranslationFiles.ps1" TRANS_SRC_DIR)
@@ -58,8 +64,8 @@ add_executable(Beeftext
    MainWindow.h
    MimeDataUtils.cpp
    MimeDataUtils.h
-   SensitiveApplicationManager.cpp
-   SensitiveApplicationManager.h
+   ProcessListManager.cpp
+   ProcessListManager.h
    Shortcut.cpp
    Shortcut.h
    stdafx.cpp
@@ -194,7 +200,7 @@ add_executable(Beeftext
 
 add_dependencies(Beeftext translations)
 
-#target_precompile_headers(Beeftext PUBLIC stdafx.h)
+target_precompile_headers(Beeftext PRIVATE stdafx.h)
 target_link_libraries(Beeftext Qt6::Core)
 target_link_libraries(Beeftext Qt6::Gui)
 target_link_libraries(Beeftext Qt6::Widgets)

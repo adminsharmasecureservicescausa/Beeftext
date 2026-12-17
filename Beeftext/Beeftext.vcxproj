@@ -101,7 +101,7 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <DisableSpecificWarnings>26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4068;26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <LanguageStandard>stdcpp17</LanguageStandard>
@@ -160,7 +160,7 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <DisableSpecificWarnings>26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4068;26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <LanguageStandard>stdcpp17</LanguageStandard>
@@ -222,7 +222,7 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <DisableSpecificWarnings>26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4068;26444;26812;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -323,7 +323,7 @@
     <ClCompile Include="Preferences\Panes\PrefPaneEmojis.cpp" />
     <ClCompile Include="Preferences\PreferencesDialog.cpp" />
     <ClCompile Include="Preferences\PreferencesManager.cpp" />
-    <ClCompile Include="SensitiveApplicationManager.cpp" />
+    <ClCompile Include="ProcessListManager.cpp" />
     <ClCompile Include="Shortcut.cpp" />
     <ClCompile Include="Snippet\DelaySnippetFragment.cpp" />
     <ClCompile Include="Snippet\KeySnippetFragment.cpp" />
@@ -376,10 +376,10 @@
     <ClInclude Include="WaveSound.h" />
     <QtMoc Include="Combo\ComboEditor.h">
     </QtMoc>
-    <ClInclude Include="Clipboard\ClipboardManagerDefault.h" />
-    <ClInclude Include="Clipboard\ClipboardManager.h" />
-    <ClInclude Include="Clipboard\ClipboardManagerLegacy.h" />
-    <ClInclude Include="SensitiveApplicationManager.h" />
+    <QtMoc Include="Clipboard\ClipboardManagerDefault.h" />
+    <QtMoc Include="Clipboard\ClipboardManager.h" />
+    <QtMoc Include="Clipboard\ClipboardManagerLegacy.h" />
+    <ClInclude Include="ProcessListManager.h" />
     <QtMoc Include="Update\UpdateCheckWorker.h">
       <ForceInclude Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;../../Update/%(Filename)%(Extension)</ForceInclude>
       <ForceInclude Condition="'$(Configuration)|$(Platform)'=='DebugRemote|x64'">stdafx.h;../../Update/%(Filename)%(Extension)</ForceInclude>
